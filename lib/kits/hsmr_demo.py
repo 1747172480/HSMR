@@ -146,7 +146,7 @@ def _img_det2patches(img, det_instances, downsample_ratio:float, max_instances:i
 # ================== Secondary Outputs Tools ==================
 
 def prepare_mesh(pipeline, pd_params) -> Tuple[Dict, Dict]:
-    B = 720  # full SKEL inference is memory consuming
+    B = 64  # full SKEL inference is memory consuming
     v_skin_all, v_skel_all = [], []
     for bw in asb(total=len(pd_params['poses']), bs_scope=B, enable_tqdm=True):
         skel_outputs = pipeline.skel_model(
